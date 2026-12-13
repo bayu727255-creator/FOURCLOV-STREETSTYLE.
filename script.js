@@ -1,16 +1,17 @@
 const products = {
   jacket: { name: "Y2K Tech Work Jacket", price: 299000, image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=300&q=80" },
-  sweater: { name: "Retro Y2K Sweater", price: 249000, image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=300&q=80" },
-  hoodie: { name: "Y2K Oversize Hoodie", price: 279000, image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=300&q=80" },
-  varsity: { name: "Y2K Varsity Jacket", price: 329000, image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=300&q=80" },
+  sweater: { name: "Retro Y2K Sweater", price: 249000, image: "image/image/image/y2k-knit-sweater.jpg" },
+  hoodie: { name: "Y2K Cotton Embroidered Zip Hoodie", price: 279000, image: "image/image/image/y2k-cotton-embroidered-zip-hoodie.jpg" },
+  varsity: { name: "Y2K Varsity Jacket", price: 329000, image: "image/image/image/varsity-gothic-print.jpg" },
   "utility-jacket": { name: "Cyber Utility Jacket", price: 319000, image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=300&q=80" },
-  "knit-sweater": { name: "Chrome Knit Sweater", price: 259000, image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=300&q=80" },
-  "zip-hoodie": { name: "Cyber Zip Hoodie", price: 289000, image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=300&q=80" },
-  "neo-varsity": { name: "Neo Varsity Jacket", price: 349000, image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=300&q=80" },
+  "knit-sweater": { name: "Chrome Knit Sweater", price: 259000, image: "image/image/image/y2k-knit-sweater-print.jpg" },
+  "classic-sweatshirt": { name: "Classic Crewneck Sweatshirt", price: 289000, image: "image/image/image/y2k-distressed-knit-sweater.jpg" },
+  "neo-varsity": { name: "Neo Varsity Jacket", price: 349000, image: "image/image/image/varsity-vintage-redskins.jpg" },
   "racer-jacket": { name: "Retro Racer Jacket", price: 339000, image: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=300&q=80" },
-  "pixel-knit": { name: "Pixel Knit Pullover", price: 269000, image: "https://images.unsplash.com/photo-1618354691438-25bc04584c23?auto=format&fit=crop&w=300&q=80" },
-  "signal-hoodie": { name: "Signal Graphic Hoodie", price: 299000, image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=300&q=80" },
-  "varsity-00": { name: "Varsity 00 Jacket", price: 359000, image: "https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=300&q=80" }
+  "pixel-knit": { name: "Pixel Knit Pullover", price: 269000, image: "image/image/image/y2k-sweatshirt.webp" },
+  "layering-set": { name: "Streetwear Layering Set", price: 299000, image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=300&q=80" },
+  "y2k-hoodie": { name: "Y2K Hoodie", price: 250000, image: "image/image/image/y2k-hoodie-oversize.jpg" },
+  "varsity-00": { name: "Varsity 00 Jacket", price: 359000, image: "image/image/image/varsity-cny-y2k.jpg" }
 };
 
 const storageKeys = { cart: "workjaket-cart", wishlist: "workjaket-wishlist", newsletter: "workjaket-newsletter" };
@@ -139,7 +140,7 @@ function applyFilters() {
     const price = Number(card.dataset.price);
     const matchesCategory = activeFilter === "all" || card.dataset.category === activeFilter;
     const matchesSearch = card.dataset.name.toLowerCase().includes(searchTerm);
-    const matchesPrice = priceFilter === "all" || (priceFilter === "under300" ? price < 300000 : price >= 300000);
+    const matchesPrice = card.dataset.availability === "sold-out" || priceFilter === "all" || (priceFilter === "under300" ? price < 300000 : price >= 300000);
     card.hidden = !matchesCategory || !matchesSearch || !matchesPrice;
     if (!card.hidden) visibleCount += 1;
   });
