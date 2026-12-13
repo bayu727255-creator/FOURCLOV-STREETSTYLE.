@@ -251,10 +251,17 @@ document.querySelector("#contact-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const formData = new FormData(form);
-  const message = `Halo FOURCLOV, saya ${formData.get("name")} (${formData.get("email")}).\n\n${formData.get("message")}`;
+  const name = String(formData.get("name") || "").trim();
+  const email = String(formData.get("email") || "").trim();
+  const type = String(formData.get("type") || "Komentar");
+  const messageDetails = [`Halo FOURCLOV, saya ${name}.`, email && `Email: ${email}`, `Jenis pesan: ${type}.`]
+    .filter(Boolean)
+    .join("\n");
+  const message = `${messageDetails}\n\n${formData.get("message")}`;
   const feedback = form.querySelector(".form-feedback");
-  const whatsappWindow = window.open(`https://wa.me/6288216468518?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  const whatsappWindow = window.open(`https://wa.me/6288216468518?text=${encodeURIComponent(message)}`, "_blank");
   if (whatsappWindow) {
+    whatsappWindow.opener = null;
     feedback.textContent = "Pesan WhatsApp siap dikirim di tab baru.";
     form.reset();
   } else {
