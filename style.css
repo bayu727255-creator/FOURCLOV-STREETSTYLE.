@@ -374,6 +374,15 @@ img { display: block; max-width: 100%; }
 .home-story h2 em, .philosophy h2 em { color: transparent; background: linear-gradient(120deg,#fff 15%,#8d929a 52%,var(--blue)); background-clip: text; -webkit-background-clip: text; }
 .home-story-inner > div > p:not(.eyebrow), .philosophy > div > p:not(.eyebrow) { max-width: 460px; margin: 0 0 25px; color: #a7aab2; font-size: 13px; line-height: 1.9; }
 .home-story-inner > img { width: 100%; height: 480px; object-fit: cover; filter: grayscale(55%); }
+.campaign-films { background: #0c0d10; border-bottom: 1px solid var(--line); }
+.campaign-films .section-heading { align-items: flex-end; }
+.campaign-intro { max-width: 300px; margin: 0; color: #a7aab2; font-size: 12px; line-height: 1.7; }
+.campaign-video-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.campaign-video-card { overflow: hidden; border: 1px solid var(--line); background: #111317; }
+.campaign-video-card video { display: block; width: 100%; max-height: 640px; height: auto; background: #08090b; }
+.campaign-video-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 18px; border-top: 1px solid var(--line); }
+.campaign-video-caption span { color: var(--blue); font: 8px var(--mono); letter-spacing: .08em; }
+.campaign-video-caption h3 { margin: 0; font-size: clamp(16px,2vw,22px); letter-spacing: -.05em; }
 .collection-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
 .collection-card { position: relative; min-height: 365px; overflow: hidden; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; background: #17191d; isolation: isolate; }
 .collection-card::after { position: absolute; z-index: -1; content: ""; inset: 35% 0 0; background: linear-gradient(0deg,rgba(5,6,8,.9),transparent); }
@@ -451,6 +460,9 @@ img { display: block; max-width: 100%; }
   .home-story { padding-block: 66px; }
   .home-story-inner, .about-page-story, .philosophy { grid-template-columns: 1fr; gap: 34px; }
   .home-story-inner > img { height: 360px; }
+  .campaign-films .section-heading { align-items: flex-start; }
+  .campaign-video-grid { grid-template-columns: 1fr; gap: 14px; }
+  .campaign-video-caption { padding: 14px; }
   .about-page-image, .about-page-image img { min-height: 380px; height: 380px; }
   .about-page-image { margin-inline: 12px; }
   .about-page-image .about-tag { right: -10px; }
